@@ -1,0 +1,278 @@
+{
+  "editors": [
+    {
+      "id": "np_bool",
+      "ranges": [
+        {
+          "uom": "2",
+          "subset": "0,1",
+          "names": {
+            "0": "No",
+            "1": "Yes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np_online",
+      "ranges": [
+        {
+          "uom": "2",
+          "subset": "0,1",
+          "names": {
+            "0": "Offline",
+            "1": "Online"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np_login",
+      "ranges": [
+        {
+          "uom": "2",
+          "subset": "0,1",
+          "names": {
+            "0": "Signed out",
+            "1": "Signed in"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np_alarm",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2",
+          "names": {
+            "0": "OK",
+            "1": "Heads-up",
+            "2": "Emergency"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np_batt",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1",
+          "names": {
+            "0": "OK",
+            "1": "Replace"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np_count",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "np_lvl",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 100000,
+          "step": 0.01,
+          "prec": 2
+        }
+      ]
+    },
+    {
+      "id": "np_n",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-9998,9999",
+          "names": {
+            "9999": "N/A"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ED_CONTROLLER_ST",
+      "ranges": [
+        {
+          "subset": "0,1",
+          "uom": "25",
+          "names": {
+            "0": "Not Connected",
+            "1": "Connected"
+          }
+        }
+      ]
+    }
+  ],
+  "nodedefs": [
+    {
+      "id": "controller",
+      "name": "Nest Protect",
+      "icon": "GenericCtl",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Status",
+          "editor": "ED_CONTROLLER_ST"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "DISCOVER",
+            "name": "Discover",
+            "native": "false"
+          },
+          {
+            "id": "RENEW",
+            "name": "Renew sign-in",
+            "native": "false"
+          },
+          {
+            "id": "RESTART",
+            "name": "Restart Plugin",
+            "native": "false"
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "npsum",
+      "name": "Nest Protect Summary",
+      "icon": "Sensor",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Nest Sign-in",
+          "editor": "np_login"
+        },
+        {
+          "id": "GV1",
+          "name": "Alarms Active",
+          "editor": "np_count"
+        },
+        {
+          "id": "GV2",
+          "name": "Batteries To Replace",
+          "editor": "np_count"
+        },
+        {
+          "id": "GV3",
+          "name": "Offline",
+          "editor": "np_count"
+        },
+        {
+          "id": "GV4",
+          "name": "Protects Found",
+          "editor": "np_count"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": []
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "nprotect",
+      "name": "Nest Protect Alarm",
+      "icon": "SmokeSensor",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Online",
+          "editor": "np_online"
+        },
+        {
+          "id": "GV1",
+          "name": "Smoke",
+          "editor": "np_alarm"
+        },
+        {
+          "id": "CO",
+          "name": "Carbon Monoxide",
+          "editor": "np_alarm"
+        },
+        {
+          "id": "GV2",
+          "name": "Battery",
+          "editor": "np_batt"
+        },
+        {
+          "id": "BATLVL",
+          "name": "Battery Level (raw)",
+          "editor": "np_lvl"
+        },
+        {
+          "id": "GV3",
+          "name": "Wired Power Present",
+          "editor": "np_bool"
+        },
+        {
+          "id": "GV4",
+          "name": "Self-tests Passed",
+          "editor": "np_bool"
+        },
+        {
+          "id": "GV5",
+          "name": "Minutes Since Check-in",
+          "editor": "np_n"
+        },
+        {
+          "id": "GV6",
+          "name": "Days Until Replace",
+          "editor": "np_n"
+        },
+        {
+          "id": "GV7",
+          "name": "Days Since Manual Test",
+          "editor": "np_n"
+        },
+        {
+          "id": "GV8",
+          "name": "Heads-Up",
+          "editor": "np_bool"
+        },
+        {
+          "id": "GV9",
+          "name": "Night Light",
+          "editor": "np_bool"
+        },
+        {
+          "id": "GV10",
+          "name": "Steam Check",
+          "editor": "np_bool"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": []
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    }
+  ],
+  "linkdefs": []
+}
