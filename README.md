@@ -17,7 +17,7 @@
 
 ![A Nest Protect alarm on the eisy](nest_protect_alarm.png)
 
-**Price:** 7-day free trial, then $15. In eisy-ui open Plugins, add a Store plugin, and pick **Nest Protect** (author macjeff).
+**Price:** 7-day free trial, then $5. In eisy-ui open Plugins, add a Store plugin, and pick **Nest Protect** (author macjeff).
 
 ## Details
 
