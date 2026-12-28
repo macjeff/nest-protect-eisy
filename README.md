@@ -104,7 +104,7 @@ Alexa speaks the same things as the phone alerts described above. The phone aler
 
 ### Optional settings
 
-- **alexa_device**: which Echo speaks. Leave it empty or 0 for All Devices. Otherwise use the place of the Echo in the Target list of the Alexa Devices Announcements node: All Devices is 0, the next one down is 1, then 2, and so on. Speaker groups in that list work too.
+- **alexa_device**: which Echo or speaker group speaks. Leave it empty or 0 for All Devices. To find the number of another one: on the Alexa Devices Announcements node use Set Target to pick it, then open http://YOUR-EISY-ADDRESS/rest/nodes/NODE-ADDRESS in a web browser (NODE-ADDRESS is the address shown for that node in the Nodes list, such as n057_say) and sign in with your eisy login. On the line that names your Echo or group, the number after value= is what to type. Do not count places in the list, because numbers can be skipped. Speaker groups work too, so one group can reach many Echos.
 - **alexa_message**: your own wording, with {what} where the alert goes, for example: Heads up. {what}
 - Start alexa_message with [announce] to get the announcement chime, or with [device 3] to use Echo number 3.
 - **alert_skip** leaves alerts out of speech too.
@@ -130,6 +130,10 @@ Enter these values yourself and save. The plugin checks again within about two m
 - **offline_hours** (optional): hours without a check-in before an alarm is shown as offline. Default 6.
 
 Tip: capture these in a separate browser profile used only for this (Firefox works well), close the profile right after copying, and do not sign out of home.nest.com. The "Renew sign-in" command on the Nest Protect controller shows these steps again.
+
+## Plugin notices
+
+The messages this plugin shows on its own page about a problem (a failed sign-in, a lost connection and the like) can also alert you. Each is a separate setting, off until you add it: add a custom parameter named `Alert on plugin problem to UD Mobile` with the value `yes`, and/or one named `Alert on plugin problem to Alexa` with the value `yes`, then Save. Optional: `notice_group` sends the UD Mobile ones to another group than `alert_group`. Each problem is sent once, when it first appears. Alexa speaks on the Echo or speaker group set in `alexa_device` (empty or 0 is All Devices) and needs the Alexa Devices plugin.
 
 ## Release notes
 
